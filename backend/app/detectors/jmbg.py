@@ -1,6 +1,17 @@
+import re
 from datetime import date
 
+from app.detectors.match import Match
+
 WEIGHTS = [7, 6, 5, 4, 3, 2, 7, 6, 5, 4, 3, 2]
+THIRTEEN_DIGITS = re.compile(r"(?<!\d)\d{13}(?!\d)")
+
+def find_jmbgs(message: str) -> list[Match]:
+    matches = []
+    for found in THIRTEEN_DIGITS.finditer(message):
+        if is_valid_jmbg(found.group()):
+            matches.append(Match("JMBG", found.group(), found.start(), found.end()))
+    return matches
 
 def is_valid_jmbg(text: str) -> bool:
     if len(text) != 13 or not (text.isascii() and text.isdigit()):
