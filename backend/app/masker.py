@@ -17,7 +17,9 @@ class Masker:
         matches = [match for detect in self._detectors for match in detect(message)]
         parts = []
         position = 0
-        for match in sorted(matches, key=lambda match: match.start):
+        for match in sorted(matches, key=lambda match: (match.start, -match.end)):
+            if match.end <= position:
+                continue
             parts.append(message[position : match.start])
             parts.append(self._placeholder_for(match))
             position = match.end
