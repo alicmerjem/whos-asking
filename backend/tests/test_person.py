@@ -28,3 +28,18 @@ def test_finds_nothing_without_a_name(message):
 @pytest.mark.xfail(reason="the model relies on capital letters")
 def test_finds_names_in_lowercase():
     assert find_persons("zdravo ja sam lejla softic i ne radi mi kartica")
+
+
+def keys(*names: str) -> set[str | None]:
+    return {find_persons(f"Klijent je {name}.")[0].key for name in names}
+
+
+def test_same_person_in_any_case_has_one_key():
+    assert keys("Emina Hodžić", "Emini Hodžić", "Eminom Hodžić", "Emini Hodzic") == {
+        "emina hodzic"
+    }
+    assert keys("Amar Begić", "Amara Begića", "Amaru Begiću") == {"amar begic"}
+
+
+def test_similar_names_are_different_people():
+    assert keys("Emin Hodžić") != keys("Emina Hodžić")
