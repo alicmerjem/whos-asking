@@ -2,6 +2,7 @@ import re
 
 from app.detectors.card import find_cards
 from app.detectors.jmbg import find_jmbgs
+from app.detectors.email import find_emails
 from app.detectors.match import Match
 from app.masker import Masker
 
@@ -50,3 +51,13 @@ def test_same_card_written_differently_keep_its_placeholder():
     assert masker.mask("Kartica 4111 1111 1111 1111") == "Kartica [CARD_1]"
     assert masker.mask("Kartica 4111111111111111") == "Kartica [CARD_1]"
     assert masker.unmask("[CARD_1]") == "4111 1111 1111 1111"
+
+
+def test_similar_emails_are_different_people():
+    masked = Masker([find_emails]).mask("ana-maric@example.com, anamaric@example.com")
+    assert masked == "[EMAIL_1], [EMAIL_2]"
+
+
+def test_email_ignores_upper_and_lower_case():
+    masked = Masker([find_emails]).mask("Emina@example.com, emina@example.com")
+    assert masked == "[EMAIL_1], [EMAIL_1]"
