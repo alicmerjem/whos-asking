@@ -7,6 +7,9 @@ from app.detectors.match import Match
 
 WITHOUT_DIACRITICS = str.maketrans("čćđšž", "ccdsz")
 
+LETTER = "[a-zčćđšž]"
+LOWERCASE_NAME = re.compile(rf"\b{LETTER}{{3,}} {LETTER}{{2,}}i(?:ć(?:a|u|em)?|c)\b")
+
 
 def find_persons(message: str) -> list[Match]:
     return [
@@ -19,6 +22,19 @@ def find_persons(message: str) -> list[Match]:
         )
         for found in _load_model()(message).ents
         if found.label_ == "PER"
+    ]
+
+
+def find_lowercase_persons(message: str) -> list[Match]:
+    return [
+        Match(
+            "PERSON",
+            found.group(),
+            found.start(),
+            found.end(),
+            key=_base_form(found.group()),
+        )
+        for found in LOWERCASE_NAME.finditer(message)
     ]
 
 
