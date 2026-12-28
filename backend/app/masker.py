@@ -5,6 +5,7 @@ from app.detectors.match import Match
 
 Detector = Callable[[str], list[Match]]
 
+
 class Masker:
     def __init__(self, detectors: list[Detector]):
         self._detectors = detectors
@@ -16,7 +17,7 @@ class Masker:
         parts = []
         position = 0
         for match in sorted(matches, key=lambda match: match.start):
-            parts.append(message[position:match.start])
+            parts.append(message[position : match.start])
             parts.append(self._placeholder_for(match))
             position = match.end
         parts.append(message[position:])
@@ -30,5 +31,7 @@ class Masker:
     def _placeholder_for(self, match: Match) -> str:
         if match.text not in self._placeholders:
             self._counts[match.kind] += 1
-            self._placeholders[match.text] = f"[{match.kind}_{self._counts[match.kind]}]"
+            self._placeholders[match.text] = (
+                f"[{match.kind}_{self._counts[match.kind]}]"
+            )
         return self._placeholders[match.text]

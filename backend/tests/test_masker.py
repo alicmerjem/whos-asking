@@ -4,8 +4,12 @@ from app.detectors.jmbg import find_jmbgs
 from app.detectors.match import Match
 from app.masker import Masker
 
+
 def find_words(message: str) -> list[Match]:
-    return [Match("WORD", w.group(), w.start(), w.end()) for w in re.finditer(r"\w+", message)]
+    return [
+        Match("WORD", w.group(), w.start(), w.end())
+        for w in re.finditer(r"\w+", message)
+    ]
 
 
 def test_replaces_every_jmbg():
@@ -22,7 +26,10 @@ def test_same_value_keeps_its_placeholder():
 def test_unmask_brings_the_original_back():
     masker = Masker([find_jmbgs])
     masker.mask("Moj je 0101099170019")
-    assert masker.unmask("Kartica za [JMBG_1] je blokirana") == "Kartica za 0101099170019 je blokirana"
+    assert (
+        masker.unmask("Kartica za [JMBG_1] je blokirana")
+        == "Kartica za 0101099170019 je blokirana"
+    )
 
 
 def test_placeholder_1_is_not_confused_with_10():
@@ -32,4 +39,6 @@ def test_placeholder_1_is_not_confused_with_10():
 
 
 def test_leaves_a_normal_message_alone():
-    assert Masker([find_jmbgs]).mask("Zdravo, treba mi pomoć") == "Zdravo, treba mi pomoć"
+    assert (
+        Masker([find_jmbgs]).mask("Zdravo, treba mi pomoć") == "Zdravo, treba mi pomoć"
+    )
