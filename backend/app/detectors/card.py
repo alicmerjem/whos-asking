@@ -9,7 +9,10 @@ def find_cards(message: str) -> list[Match]:
     matches = []
     for found in SIXTEEN_DIGITS.finditer(message):
         if _passes_luhn(found.group()):
-            matches.append(Match("CARD", found.group(), found.start(), found.end()))
+            digits = re.sub(r"[ -]", "", found.group())
+            matches.append(
+                Match("CARD", found.group(), found.start(), found.end(), key=digits)
+            )
     return matches
 
 

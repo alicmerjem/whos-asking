@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 
 @dataclass(frozen=True)
@@ -7,3 +7,4 @@ class Match:
     text: str
     start: int
     end: int
+    key: str | None = field(default=None, compare=False)

@@ -30,7 +30,7 @@ class Masker:
         return message
 
     def _placeholder_for(self, match: Match) -> str:
-        key = match.text.replace(" ", "").replace("-", "")
+        key = match.key or match.text
         if key not in self._placeholders:
             self._counts[match.kind] += 1
             placeholder = f"[{match.kind}_{self._counts[match.kind]}]"
