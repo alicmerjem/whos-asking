@@ -1,6 +1,6 @@
 import pytest
 
-from app.detectors.person import find_persons
+from app.detectors.person import find_lowercase_persons, find_persons
 
 
 @pytest.mark.parametrize(
@@ -25,9 +25,24 @@ def test_finds_nothing_without_a_name(message):
     assert find_persons(message) == []
 
 
-@pytest.mark.xfail(reason="the model relies on capital letters")
-def test_finds_names_in_lowercase():
-    assert find_persons("zdravo ja sam lejla softic i ne radi mi kartica")
+@pytest.mark.parametrize(
+    ("message", "name"),
+    [
+        ("zdravo ja sam lejla softic i ne radi mi kartica", "lejla softic"),
+        ("zašto je emini hodžić odbijena kartica?", "emini hodžić"),
+        ("provjeri račun amara begića", "amara begića"),
+    ],
+)
+def test_finds_names_in_lowercase(message, name):
+    assert [match.text for match in find_lowercase_persons(message)] == [name]
+
+
+@pytest.mark.parametrize(
+    "message",
+    ["kada stiže nova kartica", "blokirajte visa karticu", "ja sam nova klijentica"],
+)
+def test_ordinary_words_are_not_lowercase_names(message):
+    assert find_lowercase_persons(message) == []
 
 
 def keys(*names: str) -> set[str | None]:
