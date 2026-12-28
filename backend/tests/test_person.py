@@ -1,0 +1,30 @@
+import pytest
+
+from app.detectors.person import find_persons
+
+
+@pytest.mark.parametrize(
+    ("message", "name"),
+    [
+        ("Emina Hodžić je prešla dnevni limit.", "Emina Hodžić"),
+        ("Zašto je Emini Hodžić odbijena kartica?", "Emini Hodžić"),
+        ("Razgovarala sam sa Eminom Hodžić jučer.", "Eminom Hodžić"),
+        ("Provjeri račun Amara Begića.", "Amara Begića"),
+        ("Zasto je Emini Hodzic odbijena kartica?", "Emini Hodzic"),
+    ],
+)
+def test_finds_names_in_different_cases(message, name):
+    assert [match.text for match in find_persons(message)] == [name]
+
+
+@pytest.mark.parametrize(
+    "message",
+    ["Kada stiže nova kartica?", "Podigla sam novac u Sarajevu na bankomatu."],
+)
+def test_finds_nothing_without_a_name(message):
+    assert find_persons(message) == []
+
+
+@pytest.mark.xfail(reason="the model relies on capital letters")
+def test_finds_names_in_lowercase():
+    assert find_persons("zdravo ja sam lejla softic i ne radi mi kartica")
