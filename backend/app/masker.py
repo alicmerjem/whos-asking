@@ -10,6 +10,7 @@ class Masker:
     def __init__(self, detectors: list[Detector]):
         self._detectors = detectors
         self._placeholders: dict[str, str] = {}
+        self._originals: dict[str, str] = {}
         self._counts = Counter()
 
     def mask(self, message: str) -> str:
@@ -24,14 +25,15 @@ class Masker:
         return "".join(parts)
 
     def unmask(self, message: str) -> str:
-        for original, placeholder in self._placeholders.items():
+        for placeholder, original in self._originals.items():
             message = message.replace(placeholder, original)
         return message
 
     def _placeholder_for(self, match: Match) -> str:
-        if match.text not in self._placeholders:
+        key = match.text.replace(" ", "").replace("-", "")
+        if key not in self._placeholders:
             self._counts[match.kind] += 1
-            self._placeholders[match.text] = (
-                f"[{match.kind}_{self._counts[match.kind]}]"
-            )
-        return self._placeholders[match.text]
+            placeholder = f"[{match.kind}_{self._counts[match.kind]}]"
+            self._placeholders[key] = placeholder
+            self._originals[placeholder] = match.text
+        return self._placeholders[key]
