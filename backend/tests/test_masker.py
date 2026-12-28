@@ -1,5 +1,6 @@
 import re
 
+from app.detectors import ALL_DETECTORS
 from app.detectors.card import find_cards
 from app.detectors.email import find_emails
 from app.detectors.jmbg import find_jmbgs
@@ -61,3 +62,34 @@ def test_similar_emails_are_different_people():
 def test_email_ignores_upper_and_lower_case():
     masked = Masker([find_emails]).mask("Emina@example.com, emina@example.com")
     assert masked == "[EMAIL_1], [EMAIL_1]"
+
+
+def test_number_found_by_two_detectors_is_masked_once():
+    masker = Masker(ALL_DETECTORS)
+    message = "Uplata na 9990001234503143"  # passes both the account and card checks
+    assert masker.mask(message) == "Uplata na [ACCOUNT_1]"
+    assert masker.unmask("Uplata na [ACCOUNT_1]") == message
+
+
+def test_partly_overlapping_matches_never_leak():
+    def find_start(message: str) -> list[Match]:
+        return [Match("START", message[0:6], 0, 6)]
+
+    def find_end(message: str) -> list[Match]:
+        return [Match("END", message[4:10], 4, 10)]
+
+    assert Masker([find_start, find_end]).mask("0123456789") == "[START_1][END_1]"
+
+
+def test_masks_every_type_in_one_message():
+    masker = Masker(ALL_DETECTORS)
+    message = (
+        "JMBG 0101099170019, račun 999-000-12345678-42, kartica 4111 1111 1111 1111, "
+        "mail emina@example.com, telefon 061 123 456"
+    )
+    masked = masker.mask(message)
+    assert masked == (
+        "JMBG [JMBG_1], račun [ACCOUNT_1], kartica [CARD_1], "
+        "mail [EMAIL_1], telefon [PHONE_1]"
+    )
+    assert masker.unmask(masked) == message
