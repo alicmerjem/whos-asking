@@ -93,3 +93,9 @@ def test_masks_every_type_in_one_message():
         "mail [EMAIL_1], telefon [PHONE_1]"
     )
     assert masker.unmask(masked) == message
+
+
+def test_same_person_keeps_one_placeholder_in_any_case():
+    masker = Masker(ALL_DETECTORS)
+    assert masker.mask("Emina Hodžić ima problem.") == "[PERSON_1] ima problem."
+    assert masker.mask("Pomozi Emini Hodžić.") == "Pomozi [PERSON_1]."
