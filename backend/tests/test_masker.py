@@ -1,8 +1,8 @@
 import re
 
 from app.detectors.card import find_cards
-from app.detectors.jmbg import find_jmbgs
 from app.detectors.email import find_emails
+from app.detectors.jmbg import find_jmbgs
 from app.detectors.match import Match
 from app.masker import Masker
 
