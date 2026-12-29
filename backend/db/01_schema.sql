@@ -1,9 +1,10 @@
 CREATE TABLE customers (
-    id    INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    name  TEXT NOT NULL,
-    jmbg  CHAR(13) NOT NULL UNIQUE,
-    phone TEXT NOT NULL,
-    email TEXT NOT NULL
+    id       INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name     TEXT NOT NULL,
+    name_key TEXT NOT NULL, -- the name as the detectors compare it: 'emina hodzic'
+    jmbg     CHAR(13) NOT NULL UNIQUE,
+    phone    TEXT NOT NULL,
+    email    TEXT NOT NULL
 );
 
 CREATE TABLE cards (
