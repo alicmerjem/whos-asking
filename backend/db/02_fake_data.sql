@@ -1,11 +1,11 @@
 -- Every person here is made up. The JMBGs have birth dates in 2099
 -- and the card numbers are public test numbers.
 
-INSERT INTO customers (name, jmbg, phone, email) VALUES
-    ('Emina Hodžić', '1503099175120', '061 000 001', 'emina.hodzic@example.com'),
-    ('Amar Begić',   '0207099170038', '062 000 002', 'amar.begic@example.com'),
-    ('Lejla Softić', '2805099175210', '061 000 003', 'lejla.softic@example.com'),
-    ('Haris Delić',  '1101099170080', '063 000 004', 'haris.delic@example.com');
+INSERT INTO customers (name, name_key, jmbg, phone, email) VALUES
+    ('Emina Hodžić', 'emina hodzic', '1503099175120', '061 000 001', 'emina.hodzic@example.com'),
+    ('Amar Begić',   'amar begic',   '0207099170038', '062 000 002', 'amar.begic@example.com'),
+    ('Lejla Softić', 'lejla softic', '2805099175210', '061 000 003', 'lejla.softic@example.com'),
+    ('Haris Delić',  'haris delic',  '1101099170080', '063 000 004', 'haris.delic@example.com');
 
 INSERT INTO cards (customer_id, number, status, daily_limit) VALUES
     (1, '4111 1111 1111 1111', 'active',  500),

@@ -11,3 +11,4 @@ class Settings(BaseSettings):
 
     gemini_api_key: SecretStr
     gemini_model: str = "gemini-3.1-flash-lite"
+    database_url: str = "postgresql://bank:bank@127.0.0.1:5433/bank"
