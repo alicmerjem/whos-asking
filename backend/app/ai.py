@@ -8,8 +8,10 @@ INSTRUCTIONS = """You help bank support staff. Answer briefly, in the language o
 Private data was replaced with placeholders like [PERSON_1] or [CARD_1].
 Copy placeholders exactly as written, and never guess what they stand for."""
 
+
 class AIUnavailableError(Exception):
     pass
+
 
 def ask_gemini(message: str) -> str:
     settings = Settings()
