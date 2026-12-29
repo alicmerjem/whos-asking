@@ -11,11 +11,14 @@ from app.masker import Masker
 
 app = FastAPI(title="whos-asking")
 
+
 class ChatRequest(BaseModel):
     message: str = Field(min_length=1, max_length=4000)
 
+
 def get_ai() -> Callable[[str], str]:
     return ask_gemini
+
 
 @app.post("/api/chat")
 def chat(
